@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bakery - Fresh Baked with Love</title>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF8F0;
+            --light-brown: #D4A574;
+            --medium-brown: #A0522D;
+            --dark-brown: #5C3317;
+            --warm-orange: #E8834A;
+            --text-dark: #3B2007;
+            --text-medium: #6B4423;
+            --card-bg: #FFF3E8;
+            --shadow: rgba(92, 51, 23, 0.15);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark-brown);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .nav-logo {
+            color: var(--light-brown);
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--medium-brown) 50%, var(--light-brown) 100%);
+            color: var(--cream);
+            text-align: center;
+            padding: 100px 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            color: var(--light-brown);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: var(--light-brown);
+            color: var(--dark-brown);
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-btn:hover {
+            background-color: var(--cream);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--light-brown);
+            margin: 12px auto;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: #FFF0E0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .product-image {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #F5DEB3, #DEB887); }
+        .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #D2691E, #A0522D); }
+        .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #FFA07A, #FF8C00); }
+        .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #BC8F5F, #8B6914); }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            color: var(--warm-orange);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--cream);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .highlight {
+            background: var(--card-bg);
+            border-left: 4px solid var(--light-brown);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .highlight-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight h4 {
+            color: var(--dark-brown);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, #FFF0E0, var(--cream));
+        }
+
+        .contact-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark-brown);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E8D5C0;
+            border-radius: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background-color: #FDFAF7;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--light-brown);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+
+        .form-group textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        .turnstile-wrapper {
+            margin-bottom: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--medium-brown);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-brown);
+            transform: translateY(-1px);
+        }
+
+        .form-note {
+            text-align: center;
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 40px 2rem;
+        }
+
+        footer .footer-logo {
+            font-size: 1.8rem;
+            color: var(--light-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 0.3rem;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+            list-style: none;
+        }
+
+        footer .footer-links a {
+            color: var(--light-brown);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--cream);
+        }
+
+        footer .copyright {
+            opacity: 0.5;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .hero .tagline { font-size: 1.1rem; }
+            .about-content { grid-template-columns: 1fr; gap: 30px; }
+            .nav-links { display: none; }
+            .contact-form { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">My Bakery</div>
+        <ul class="nav-links">
+            <li><a href="#products">Our Goods</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-icon">🥐</div>
+        <h1>My Bakery</h1>
+        <p class="tagline">Baked Fresh Every Morning, Just for You</p>
+        <p class="subtitle">
+            Handcrafted breads, pastries, and treats made with love and the finest local ingredients.
+            Taste the difference that real baking makes.
+        </p>
+        <a href="#products" class="hero-btn">Explore Our Goods</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>Our Baked Goods</h2>
+            <div class="divider"></div>
+            <p>Each item is crafted daily with premium ingredients and traditional recipes passed down through generations.</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🍞</div>
+                <div class="product-info">
+                    <h3>Sourdough Loaf</h3>
+                    <p>Our signature slow-fermented sourdough with a golden crust and airy crumb. Baked fresh every morning using our 20-year-old starter.</p>
+                    <span class="product-price">From $7.50</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🎂</div>
+                <div class="product-info">
+                    <h3>Celebration Cakes</h3>
+                    <p>Custom-decorated cakes for birthdays, anniversaries, and every milestone worth celebrating. Order 48 hours in advance.</p>
+                    <span class="product-price">From $45.00</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥐</div>
+                <div class="product-info">
+                    <h3>Butter Croissants</h3>
+                    <p>Flaky, buttery croissants with 81 layers of laminated dough. Plain, almond-filled, or chocolate — freshly baked every morning.</p>
+                    <span class="product-price">$3.50 each</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍪</div>
+                <div class="product-info">
+                    <h3>Cookie Assortment</h3>
+                    <p>A rotating selection of classic and seasonal cookies — chocolate chip, oatmeal raisin, snickerdoodle, and more. Perfect for gifting.</p>
+                    <span class="product-price">$12 / dozen</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>
+                    My Bakery started as a small home kitchen operation, fueled by a lifelong passion for baking and a desire to share that warmth with our community.
+                </p>
+                <p>
+                    Today, we rise before the sun to fill our neighborhood with the irresistible aroma of fresh bread and pastries. Every recipe has been tested, refined, and loved — and it shows in every bite.
+                </p>
+                <p>
+                    We source our flour from local mills, our eggs from nearby farms, and our butter from a small family dairy. Because when ingredients are this good, simple recipes become extraordinary.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight">
+                    <div class="highlight-icon">🌾</div>
+                    <h4>Locally Sourced</h4>
+                    <p>All ingredients sourced from local farms and suppliers within 50 miles.</p>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-icon">🕐</div>
+                    <h4>Baked Fresh Daily</h4>
+                    <p>We bake in small batches every morning so everything is at peak freshness.</p>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-icon">💛</div>
+                    <h4>Made with Love</h4>
+                    <p>Real recipes, real ingredients, and real care in every product we make.</p>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-icon">🏠</div>
+                    <h4>Community First</h4>
+                    <p>Proudly serving our neighborhood since 2018. Come in and feel at home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="section-header">
+                <h2>Get in Touch</h2>
+                <div class="divider"></div>
+                <p>Have a custom order request, a question about our products, or just want to say hello? We'd love to hear from you.</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your custom order, question, or feedback..." required></textarea>
+                    </div>
+
+                    <!-- Cloudflare Turnstile Widget -->
+                    <div class="turnstile-wrapper">
+                        <div class="cf-turnstile"
+                             data-sitekey="0x4AAAAAACjaIfNvQSrX-7zd"
+                             data-theme="light">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <p class="form-note">We typically respond within 24 hours. For urgent orders, please call us directly.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">My Bakery</div>
+        <p>123 Baker Street, Your Town, ST 12345</p>
+        <p>Open Mon-Sat: 7am - 6pm | Sun: 8am - 2pm</p>
+        <ul class="footer-links">
+            <li><a href="#products">Our Goods</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 My Bakery. All rights reserved. Made with love.</p>
+    </footer>
+
+</body>
+</html>
